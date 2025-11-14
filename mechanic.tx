@@ -1,0 +1,41 @@
+Design an ERD for a small mechanic shop that includes entities like customers, service_tickets, and mechanics.
+
+Think about the information that should be stored in each table.
+When you last went to a mechanic what information did they collect from you?
+What do you think is important information to document about a service? Maybe a description? You'd probably need the cars VIN?
+For mechanics maybe keep this one simple. For most companies there is a variety of information stored about each employee, for this simple project lets keep the employee info basic: name, email, address, phone, salary etc.
+
+Lastly, think about the relationships these entities have.
+As a customer how many times can I bring my car to the shop?
+How many customers should a single service be attributed to?
+Could a single service require multiple mechanics?
+As a mechanic would I be responsible for multiple services throughout the day?
+
+Step 1: Identify your Entities
+
+    customer, service_tickets, mechanics
+
+Step 2: Adding in the fields for your Entities
+- What makes up this Entity?
+- Whats important to store for each Entity
+- Define the datatype for each fields 
+
+    customers - id PK, first_name VC, last_name VC, phone_number VC, email VC, address VC, created_at DATE_TIME
+    service_tickets - id PK, vin_number VC, customer FK, service_description VC 
+    mechanics - id PK, first_name VC, last_name VC, phone_number VC, email VC, address VC, salary FLOAT, created_at DATE_TIME
+
+Step 3: Create the relationship between Entities
+- How are these entities related : Tell the story
+- Add the PK and FK
+    customers -> service_tickets: 1 to many: 1 customer can have many service tickets; 1 service ticket connects back to one customer
+    service_tickets -> mechanics: Many to Many: 1 service ticket can include many mechanics; 1 mechanic can work on many service tickets
+        Junction table: tickets_mechanics - customer FK, mechanic FK
+
+
+
+Step 4: Drawing the ERD
+- Giving a visual representation
+
+
+
+
